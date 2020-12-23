@@ -1,3 +1,5 @@
 Welcome to the PrecisionProDB wiki!
 
-The wiki pages are under-construction and will be updated soon!
+Refer the [README.md](https://github.com/ATPs/PrecisionProDB/blob/master/README.md) file for simple instructions.
+
+Detail explanations can be found here.
