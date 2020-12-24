@@ -45,4 +45,6 @@ Columns:
 * len_ref_AA: length of provided protein
 * len_alt_AA: length of changed protein
 
-Note: some of cells may be empty, which usually means False or 0.
+Note: 
+- Some of cells may be empty, which usually means False or 0.
+- Currently, frame-shift variations were annotated as a serious of deletion_AAs and intertion_AAs.
