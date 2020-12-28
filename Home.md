@@ -3,3 +3,6 @@ Welcome to the PrecisionProDB wiki!
 Refer the [README.md](https://github.com/ATPs/PrecisionProDB/blob/master/README.md) file for simple instructions.
 
 Detail explanations can be found here.
+
+- [Outputs of PrecisionProDB](https://github.com/ATPs/PrecisionProDB/wiki/Outputs-of-PrecisionProDB)
+- [PREFIX.pergeno.aa_mutations.csv](https://github.com/ATPs/PrecisionProDB/wiki/PREFIX.pergeno.aa_mutations.csv)
