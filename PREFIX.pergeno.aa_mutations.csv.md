@@ -31,10 +31,11 @@ Columns:
 * seqname: chromosome name
 * strand: `+` or `-`. Strand of proteins in chromosome.
 * frameChange: `True` or `False`. If there is a frame change variation.
+    * fame change is defined by the last reading frame. So it means, for example, if there is a single nucleotide insertion and a single nucleotide deletion, the reading frame will be considered as unchanged as the last reading frame is unchanged.
 * stopGain: `True` or `False`. If there is a stopgain variation.
 * AA_stopGain: A string describes amino acid (AA) that is changed to a stop codon. It looks like `E90*(chr18-63712604-G-T)`, which means that the 90th amino acid E in the reference protein sequence is mutated to a stop codon, and the variation is `chr18-63712604-G-T`. If it looks like `-103*(chr8-18067100-T-TGCACCTGTGCTGTATATCTAAGACATACA)`, it means that variations change the protein sequence in a complex way, so the reference protein sequence is shorter or we cannot assign an AA at this site. Here 103 is just the codon number counting from the start codon in the transcript sequences. In the example here, this insertion introduced a stop codon.
 * stopLoss: `True` or `False`. If there is a stoploss mutation.
-* stopLoss_pos: A string describes position of stoploss in protein sequence. `179(chr17-7254884-T-G)`, stop is the 179 in reference protein sequence, and variant `chr17-7254884-T-G` caused this stoploss. `187()`, a stop-loss caused by variants other than substitution.
+* stopLoss_pos: A string describes position of stoploss in protein sequence. `179(chr17-7254884-T-G)`, the AA before the stop is the 179 in reference protein sequence, and variant `chr17-7254884-T-G` caused this stoploss. `187()`, a stop-loss caused by variants other than substitution.
 * nonStandardStopCodon: Value will be `1` if translation is stop at a position that is not a stop codon. 
 * n_variant_AA: count of AA substitution.
 * n_deletion_AA: count of AA deletion.
@@ -48,3 +49,6 @@ Columns:
 Note: 
 - Some of cells may be empty, which usually means False or 0.
 - Currently, frame-shift variations were annotated as a serious of deletion_AAs and intertion_AAs.
+- For `insertion_AA` and `deletion_AA` annotation, if the change is caused by INDELs, the annotation string might be like "-443A()", where "-" means no AA.
+
+
