@@ -64,3 +64,15 @@ When running PrecisionProDB for UniProt proteins, Ensembl model were used first 
    sp|A0A075B6I4|LVX54_HUMAN       ENSP00000374822.2
    ```
 
+## `--PEFF` enabled
+If `--PEFF` is enabled when running PrecisonProDB, a [PEFF](http://www.psidev.info/peff) file will be generated, with only `\VariantSimple` annotations.
+
+The `\VariantSimple` annotations are extracted from column `variant_AA` of the 'PREFIX.pergeno.aa_mutations.csv' file.
+
+### non-UniProt datatype
+* `PREFIX.pergeno.protein_PEFF.fa`: resulting sequences in PEFF format.
+
+### UniProt datatype
+* `PREFIX.pergeno.protein_PEFF.fa`: resulting sequences in PEFF format from Ensembl models.
+* `PREFIX.uniprot_PEFF.fa`: resulting sequences in PEFF format from UniProt models.
+Please note that, for UniProt datatype, the gene models used for running PrecisionProDB is Ensembl. Then links between Ensembl and UniProt sequences were made to extract the changed sequences.
