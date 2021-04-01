@@ -48,7 +48,7 @@ Columns:
 
 Note: 
 - Some of cells may be empty, which usually means False or 0.
-- Currently, frame-shift variations were annotated as a serious of deletion_AAs and intertion_AAs.
+- Currently, frame-shift variations were annotated as a serious of deletion_AAs and insertion_AAs.
 - For `insertion_AA` and `deletion_AA` annotation, if the change is caused by INDELs, the annotation string might be like "-443A()", where "-" means no AA.
 
 
