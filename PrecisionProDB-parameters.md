@@ -92,4 +92,10 @@ options:
 
 ```
 
+
+**Notes**
+- `-p PROTEIN, --protein PROTEIN` is a file with proteins matching the GTF file provided!
+- `-k PROTEIN_KEYWORD` is a keyword used to match the GTF file and the protein sequences. If not provided, the program will try to determine the keyword based on the datatype. The program needs the data to know the location of proteins in the genome, and codon matches to allow non-standard codons.
+- `-a {GENCODE_GTF,GENCODE_GFF3,RefSeq,Ensembl_GTF,gtf}, --datatype {GENCODE_GTF,GENCODE_GFF3,RefSeq,Ensembl_GTF,gtf}` should be set if you use the format above. For "gtf" format, the `PROTEIN_KEYWORD` and `PROTEIN` should match.
+
 We do not need to set all params to get it run. See the examples to run for different input combinations.
