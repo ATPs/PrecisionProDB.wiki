@@ -13,6 +13,3 @@ Tested with a computing node with Intel Xeon CPU E5-2695 v4 @ 2.10GHz and 256GB 
 
 <img src="https://github.com/ATPs/PrecisionProDB/blob/master/media/Time_MEM_vs_threads.svg" width="900">
 
-# PrecisionProDB_references
-
-[The Genome Aggregation Database (gnomAD) project](https://gnomad.broadinstitute.org/), provide variant allele frequencies in different populations based on genomes and exomes of hundreds of thousands of individuals and this information can be integrated into a protein database. We applied PrecisionProDB to alleles from different populations from gnomAD 3.1 data. Results can be found at https://github.com/ATPs/PrecisionProDB_references.
