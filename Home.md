@@ -7,6 +7,7 @@ Refer the [README.md](https://github.com/ATPs/PrecisionProDB/blob/master/README.
 - [Outputs of PrecisionProDB](https://github.com/ATPs/PrecisionProDB/wiki/Outputs-of-PrecisionProDB)
 - [PREFIX.pergeno.aa_mutations.csv](https://github.com/ATPs/PrecisionProDB/wiki/PREFIX.pergeno.aa_mutations.csv)
 - [An Example of Running TransDecoder](https://github.com/ATPs/PrecisionProDB/wiki/An-Example-of-Running-TransDecoder)
+- [[PrecisionProDB parameters](https://github.com/ATPs/PrecisionProDB/wiki/PrecisionProDB-parameters)]
 
 ## Running PrecisonProDB with different example files
 check the README.md files in the example folder.
