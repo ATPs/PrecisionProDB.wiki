@@ -9,7 +9,7 @@ Refer the [README.md](https://github.com/ATPs/PrecisionProDB/blob/master/README.
 - [An Example of Running TransDecoder](https://github.com/ATPs/PrecisionProDB/wiki/An-Example-of-Running-TransDecoder)
 - [PrecisionProDB parameters](https://github.com/ATPs/PrecisionProDB/wiki/PrecisionProDB-parameters)
 - [Scheme of how PrecisionProDB works](https://github.com/ATPs/PrecisionProDB/wiki/Scheme-of-how-PrecisionProDB-works)
-
+- [example scripts of running PrecisionProDB in different mode](https://github.com/ATPs/PrecisionProDB/wiki/example-scripts-of-running-PrecisionProDB-in-different-mode)
 
 For more, check the navigation menu on the page.
 
