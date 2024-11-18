@@ -6,6 +6,7 @@ Tested with a computing node with AMD EPYC 9754 128-Core Processor and 1TB memor
   * If the variant file is in text format, typical running time will be 8 to 9 minutes
     * If running with the sqlite option enabled, and pre-build the sqlite file before running, the running time will reduce to 4 to 6 minutes.
   * If the variant file is in VCF format, typical running time will be 15 to 20 minutes.
+    * If running with the sqlite option enabled, the running time will reduce to 8 to 12 minutes.
 
 
 
