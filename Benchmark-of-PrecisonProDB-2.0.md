@@ -8,12 +8,28 @@ Tested with a computing node with AMD EPYC 9754 128-Core Processor and 1TB memor
   * If the variant file is in VCF format, typical running time will be 15 to 20 minutes.
     * If running with the sqlite option enabled, the running time will reduce to 8 to 12 minutes.
 
+# CPU/memory usage 8 threads
+
+## without sqlite
+
+### run with sqlite
 
 
-## CPU/Memory consumption with 8 threads
-<img src="https://github.com/ATPs/PrecisionProDB/blob/master/media/CPU_MEM_vs_time.svg" width="900">
+<img src="https://github.com/ATPs/PrecisionProDB/blob/master/media/20241115CPU_MEM_vs_time_PrecisonProDB_tsv_no_sqlite.svg" width="900">
+
+## with sqlite
+
+### build sqlite
+
+<img src="https://github.com/ATPs/PrecisionProDB/blob/master/media/20241115CPU_MEM_vs_time_build_sqlite.svg" width="900">
+
+### run with sqlite
+
+<img src="https://github.com/ATPs/PrecisionProDB/blob/master/media/20241115CPU_MEM_vs_time_PrecisonProDB_tsv_with_sqlite.svg" width="900">
+
+
+
 
 ## Running time and required memory with different threads
 
-<img src="https://github.com/ATPs/PrecisionProDB/blob/master/media/Time_MEM_vs_threads.svg" width="900">
-
+<img src="https://github.com/ATPs/PrecisionProDB/blob/master/media/20241115CPU_MEM_vs_threads_PrecisonProDB_tsv_with_sqlite.svg" width="900">
