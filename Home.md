@@ -2,10 +2,6 @@
 
 Refer the [README.md](https://github.com/ATPs/PrecisionProDB/blob/master/README.md) file for simple instructions.
 
-check [test_output](https://github.com/ATPs/PrecisionProDB/tree/master/test_output) see how to test the program.
-
-check [examples](https://github.com/ATPs/PrecisionProDB/tree/master/examples) to see different running examples.
-
 ## Detail explanations can be found here.
 
 - [Outputs of PrecisionProDB](https://github.com/ATPs/PrecisionProDB/wiki/Outputs-of-PrecisionProDB)
@@ -21,5 +17,7 @@ check [examples](https://github.com/ATPs/PrecisionProDB/tree/master/examples) to
 For more, check the navigation menu on the page.
 
 ## Running PrecisonProDB with different example files
-check the README.md files in the example folder.
-https://github.com/ATPs/PrecisionProDB/tree/master/examples
+
+check [test_output](https://github.com/ATPs/PrecisionProDB/tree/master/test_output) see how to test the program.
+
+check [examples](https://github.com/ATPs/PrecisionProDB/tree/master/examples) to see different running examples.
