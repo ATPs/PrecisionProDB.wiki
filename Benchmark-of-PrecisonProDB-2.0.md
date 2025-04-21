@@ -12,7 +12,7 @@ Tested with a computing node with AMD EPYC 9754 128-Core Processor and 1TB memor
 
 ## without sqlite
 
-### run with sqlite
+### run without sqlite
 
 
 <img src="https://github.com/ATPs/PrecisionProDB/blob/master/media/20241115CPU_MEM_vs_time_PrecisonProDB_tsv_no_sqlite.svg" width="900">
