@@ -14,6 +14,7 @@ Refer the [README.md](https://github.com/ATPs/PrecisionProDB/blob/master/README.
 - [Benchmark of PrecisonProDB 2.0](https://github.com/ATPs/PrecisionProDB/wiki/Benchmark-of-PrecisonProDB-2.0)
 - [PrecisionProDB online examples](https://github.com/ATPs/PrecisionProDB/wiki/PrecisionProDB-online-examples)
 - [`digestion.py`](https://github.com/ATPs/PrecisionProDB/wiki/Digestion)
+- [Novel peptide output](https://github.com/ATPs/PrecisionProDB/wiki/Novel-peptide-output)
 
 
 For more, check the navigation menu on the page.

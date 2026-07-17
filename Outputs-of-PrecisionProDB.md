@@ -76,3 +76,12 @@ The `\VariantSimple` annotations are extracted from column `variant_AA` of the '
 * `PREFIX.pergeno.protein_PEFF.fa`: resulting sequences in PEFF format from Ensembl models.
 * `PREFIX.uniprot_PEFF.fa`: resulting sequences in PEFF format from UniProt models.
 Please note that, for UniProt datatype, the gene models used for running PrecisionProDB is Ensembl. Then links between Ensembl and UniProt sequences were made to extract the changed sequences.
+
+## Novel peptide outputs (`--peptide`)
+
+When `--peptide` is enabled in SQLite annotation mode, PrecisionProDB also writes these files. They are added to the standard outputs for the input type; they do not replace protein, mutation-annotation, or VCF-derived files.
+
+- `PREFIX.pergeno.peptide_novel.tsv`: one row for each mapping of a globally novel peptide to an altered protein, including mutation annotations, alternate-protein coordinates, and the digestion profile.
+- `PREFIX.pergeno.peptide_novel.fa`: one nonredundant FASTA entry per peptide. Its header is `PPDBpep_######|n_mappings=N`, where `N` is the number of TSV mappings for that peptide.
+
+Detailed commands, the complete TSV schema, and representative output are documented on the [Novel peptide output](https://github.com/ATPs/PrecisionProDB/wiki/Novel-peptide-output) page.
