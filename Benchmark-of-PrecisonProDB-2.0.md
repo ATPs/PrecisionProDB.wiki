@@ -1,5 +1,7 @@
 # Benchmark
 
+These are historical PrecisionProDB 2.0 measurements from 2024. The timings and resource plots below are retained as originally reported. In current releases, SQLite mode is the default; use `--sqlite NONE` to select the legacy non-SQLite workflow represented by the “without sqlite” results.
+
 Tested with a computing node with AMD EPYC 9754 128-Core Processor and 1TB memory, data were stored on a 4TB NVME SSD (reading speed 7400 MB/sec and writing speed of 6500/sec) with [GENCODE gene models v47](https://www.gencodegenes.org/human/stats_47.html) and [a variant file in text format from gnomAD 3.1](https://github.com/ATPs/PrecisionProDB_references/blob/main/gnomAD3.1/adj.csv.gz) as input.
 
 * Depending on the available resources, a `thread` of 8 to 12 is recommendded.

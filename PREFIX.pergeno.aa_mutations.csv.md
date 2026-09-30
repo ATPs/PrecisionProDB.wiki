@@ -1,6 +1,13 @@
 This file includes amino acid changing annotations for each proteins.
 
-files are in csv format (with `\t` as separator). Transposed table looks like:
+Despite the `.csv` suffix, this file is tab-separated. The `protein_id` and `protein_id_fasta` columns are literal string identifiers: values such as `00123` and `NA` are kept as text. Use `protein_id_fasta` to match a row to the corresponding record ID in `PREFIX.pergeno.protein_changed.fa`.
+
+The extra identifier column depends on the selected workflow:
+
+* In SQLite mode, `individual` is populated when sample information is retained. It is a comma-separated list of sample or allele columns that share the same changed-protein result. A `__1`, `__2`, and similar suffix on `protein_id_fasta` distinguishes changed FASTA records for that reference protein; the number is an output-record index, not an individual label.
+* Legacy VCF mode (`--sqlite NONE`) writes `batch` instead of `individual` on changed-protein rows. Values identify the legacy VCF processing batch (`1`, `2`, or `1;2` when matching rows from both batches are combined). The corresponding changed FASTA IDs end in `__1`, `__2`, or `__12`. These are mode-specific output labels, not a shared cross-mode schema.
+
+The table layout below is transposed to fit the page:
 
 | protein_id       | ENSP00000437362       | ENSP00000446015                             | ENSP00000450505                                             | ENSP00000451203        | ENSP00000452431       |
 |:-----------------|:----------------------|:--------------------------------------------|:------------------------------------------------------------|:-----------------------|:----------------------|
@@ -50,5 +57,3 @@ Note:
 - Some of cells may be empty, which usually means False or 0.
 - Currently, frame-shift variations were annotated as a serious of deletion_AAs and insertion_AAs.
 - For `insertion_AA` and `deletion_AA` annotation, if the change is caused by INDELs, the annotation string might be like "-443A()", where "-" means no AA.
-
-

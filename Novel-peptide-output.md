@@ -11,7 +11,7 @@ Peptide mode requires SQLite annotation mode. Provide a real annotation SQLite p
 The following source-checkout example uses the bundled GENCODE files and `celline.vcf.gz`. Run it from the PrecisionProDB repository root.
 
 ```bash
-# Build the reusable annotation SQLite once.
+# Build the reusable annotation SQLite once if it does not already exist.
 python src/precisionprodb/buildSqlite.py \
   -S examples/GENCODE/GENCODE.peptide.sqlite \
   -g examples/GENCODE/GENCODE.genome.fa.gz \
@@ -30,6 +30,8 @@ python src/precisionprodb/PrecisionProDB.py \
   --peptide \
   -t 2
 ```
+
+If `examples/GENCODE/GENCODE.peptide.sqlite` already exists and is valid, skip the standalone build command and reuse it. The standalone `buildSqlite` command refuses to replace an existing annotation database or reuse stale build intermediates unless `--force` is supplied. Choose a new database and build prefix for a separate build, or add `--force` to rebuild the existing target.
 
 With the default profile, the automatic index is created beside the annotation SQLite as `GENCODE.peptide.trypsin_mc2_len7-35_full_im-both_exact.peptides.sqlite`. Later runs that use the same annotation SQLite and profile reuse this index.
 
@@ -57,7 +59,9 @@ python src/precisionprodb/PrecisionProDB.py \
 
 The index profile must exactly match the peptide options used for the analysis. The profile includes `--peptide-enzyme`, `--peptide-missed-cleavages`, `--peptide-min-length`, `--peptide-max-length`, `--peptide-specificity`, `--peptide-initiator-methionine`, and `--peptide-isobaric`. Their defaults are Trypsin, 2, 7, 35, `full`, `both`, and exact I/L comparison, respectively. `--peptide-isobaric` normalizes I to L before both comparison and output.
 
-An existing index is validated against both the requested profile and its source annotation SQLite. If either differs, PrecisionProDB stops instead of mixing incompatible peptide sets. Add `--rebuild-peptide-sqlite` to a peptide-mode run to atomically replace the selected index.
+An existing index is validated against both the requested profile and its source annotation SQLite. If either differs, PrecisionProDB stops instead of mixing incompatible peptide sets. Add `--rebuild-peptide-sqlite` to a peptide-mode run to atomically replace the selected index. The standalone `buildPeptideSqlite` command also refuses an existing output index by default; use its `--force` option to replace that index.
+
+Repeating an analysis with the same inputs and options reuses outputs validated by its run receipt. For changed inputs or analysis settings, use a fresh PrecisionProDB output prefix or rerun that prefix with `--force` to rebuild the run outputs and any annotation SQLite owned by that run. This run-level flag does not itself request replacement of an existing canonical peptide index. If the peptide profile or source annotation database changes, select a matching index path or explicitly rebuild the index with `--rebuild-peptide-sqlite` (or standalone `buildPeptideSqlite --force`).
 
 To exclude peptides found in additional known proteins, provide one or more `--known-fasta` files while building an explicit index:
 
@@ -81,10 +85,10 @@ The TSV header is:
 peptide_id	peptide_sequence	protein_id_fasta	protein_id	individual	seqname	peptide_start_alt	peptide_end_alt	variant_AA	insertion_AA	deletion_AA	frameChange	stopGain	AA_stopGain	stopLoss	stopLoss_pos	enzyme	max_missed_cleavages	min_peptide_length	max_peptide_length	specificity	initiator_methionine	isobaric	peptide_config_hash
 ```
 
-For the GENCODE example above, one mapping is:
+For the bundled GENCODE example above in PrecisionProDB 2.5.1, one mapping is:
 
 ```text
-PPDBpep_000978	VSELTFSLSPDDLGTSSIMK	ENSP00000011700.6|ENST00000011700.10|ENSG00000048707.15|OTTHUMG00000013155|OTTHUMT00000354898.1|VPS13D-201|VPS13D|3210__1	ENST00000011700.10	HEK293__2	chr1	328	347	E328V(chr1-12279562-A-T)							Trypsin	2	7	35	full	both	False	953ded04677ee128a1b1c5fe2311740c3be823e82c453ef9401067f06497c7ad
+PPDBpep_000605\tVSELTFSLSPDDLGTSSIMK\tENSP00000011700.6|ENST00000011700.10|ENSG00000048707.15|OTTHUMG00000013155|OTTHUMT00000354898.1|VPS13D-201|VPS13D|3210__1\tENST00000011700.10\tHEK293__2\tchr1\t328\t347\tE328V(chr1-12279562-A-T)\t\t\t\t\t\t\t\tTrypsin\t2\t7\t35\tfull\tboth\tFalse\t953ded04677ee128a1b1c5fe2311740c3be823e82c453ef9401067f06497c7ad
 ```
 
 - `peptide_id` identifies the nonredundant peptide in both output files. IDs are assigned deterministically after sorting peptide sequences.
@@ -98,7 +102,7 @@ The FASTA is nonredundant even when a peptide maps to more than one altered prot
 
 ```fasta
 >PPDBpep_000001|n_mappings=2
-AAAQGHLLAVQLLVTQGAEVDAR
+AAATVPAAPMQLFNGDICAFCHKTVFPR
 ```
 
 `n_mappings` is the number of corresponding rows in the TSV. The peptide IDs and FASTA order are deterministic for a given peptide set.
